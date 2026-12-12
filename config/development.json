@@ -1,0 +1,7 @@
+﻿{
+  "env": "development",
+  "appName": "Perpustakaan (DEV)",
+  "debug": true,
+  "dendaPerHari": 1000,
+  "storage": "memory"
+}

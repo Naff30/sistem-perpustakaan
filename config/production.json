@@ -1,0 +1,7 @@
+﻿{
+  "env": "production",
+  "appName": "Perpustakaan Kampus",
+  "debug": false,
+  "dendaPerHari": 2000,
+  "storage": "localStorage"
+}
