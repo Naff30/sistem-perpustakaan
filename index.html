@@ -2,9 +2,65 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sistem Perpustakaan</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 800px; margin: 30px auto; padding: 0 15px; }
+    h1 { color: #1f3a5f; }
+    form { display: flex; gap: 8px; margin-bottom: 20px; }
+    input { padding: 8px; flex: 1; }
+    button { padding: 8px 14px; cursor: pointer; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    th { background: #1f3a5f; color: #fff; }
+  </style>
 </head>
 <body>
   <h1>Sistem Informasi Perpustakaan</h1>
+
+  <h2>Tambah Buku</h2>
+  <form id="formBuku">
+    <input id="judul" placeholder="Judul buku" required>
+    <input id="penulis" placeholder="Penulis" required>
+    <button type="submit">Tambah</button>
+  </form>
+
+  <h2>Daftar Buku</h2>
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Judul</th><th>Penulis</th><th>Status</th><th>Aksi</th></tr>
+    </thead>
+    <tbody id="daftarBuku"></tbody>
+  </table>
+
+  <script>
+    let books = [];
+    let nextId = 1;
+
+    function render() {
+      const tbody = document.getElementById('daftarBuku');
+      tbody.innerHTML = '';
+      books.forEach(b => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${b.id}</td><td>${b.judul}</td><td>${b.penulis}</td><td>${b.status}</td>
+          <td><button onclick="hapus(${b.id})">Hapus</button></td>`;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function hapus(id) {
+      books = books.filter(b => b.id !== id);
+      render();
+    }
+
+    document.getElementById('formBuku').addEventListener('submit', e => {
+      e.preventDefault();
+      books.push({ id: nextId++, judul: judul.value, penulis: penulis.value, status: 'tersedia', riwayat: [] });
+      e.target.reset();
+      render();
+    });
+
+    render();
+  </script>
 </body>
 </html>
