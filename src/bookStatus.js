@@ -1,5 +1,5 @@
 function isAvailable(book) {
-  return book.status === 'tersedia' && !book.dipinjamOleh;
+  return ['tersedia', 'dikembalikan'].includes(book.status) && !book.dipinjamOleh;
 }
 
 module.exports = { isAvailable };
