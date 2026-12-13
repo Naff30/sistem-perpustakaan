@@ -1,0 +1,25 @@
+{
+  "name": "sistem-perpustakaan",
+  "version": "1.0.0",
+  "description": "Prototipe aplikasi pengelolaan perpustakaan (data buku, peminjaman, pengembalian).",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Naff30/sistem-perpustakaan.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Naff30/sistem-perpustakaan/issues"
+  },
+  "homepage": "https://github.com/Naff30/sistem-perpustakaan#readme"
+}
