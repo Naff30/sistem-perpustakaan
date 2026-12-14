@@ -1,6 +1,8 @@
-﻿$lama = Get-Content CHANGELOG.md -Raw
-$baru = @'
-# Changelog
+﻿# Changelog
+
+## v1.1.1
+### Diperbaiki
+- Isi CHANGELOG.md, CONFIGURATION.md, dan TESTING.md dirapikan dari sisa perintah PowerShell
 
 ## v1.1.0
 ### Ditambahkan
@@ -9,12 +11,6 @@ $baru = @'
 
 ### Diperbaiki
 - Dokumentasi konfigurasi dirapikan
-
-'@
-($baru + ($lama -replace '^# Changelog\s*', '')) | Set-Content -Encoding utf8 CHANGELOG.md
-Get-Content CHANGELOG.md
-
-# Changelog
 
 ## v1.0.0
 ### Ditambahkan
