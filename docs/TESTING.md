@@ -14,12 +14,8 @@
 - Perbaikan: baris validasi dikembalikan di src/borrow.js, commit 41d3262 (PR #8).
 - Hasil setelah perbaikan: pass 3, fail 0.
 
-## Cara menjalankan
-    npm test
-
-@'
-
 ## Pengujian tambahan: konsistensi status setelah merge
+
 | ID | Skenario | Hasil diharapkan | Status |
 |---|---|---|---|
 | TC4 | Buku yang dipinjam tidak tersedia (aturan hasil merge) | isAvailable false setelah dipinjam | Lulus |
@@ -27,4 +23,6 @@
 | TC6 | Buku yang belum dipinjam tidak dapat dikembalikan | Error dilempar | Lulus |
 
 Total setelah penambahan: pass 6, fail 0.
-'@ | Add-Content -Encoding utf8 docs/TESTING.md
+
+## Cara menjalankan
+    npm test

@@ -1,4 +1,3 @@
-@'
 # Dokumentasi Konfigurasi
 
 ## Perbedaan antar environment
@@ -27,4 +26,3 @@ Contoh di PowerShell:
 ## Riwayat perubahan konfigurasi
 - Pembuatan konfigurasi development, testing, dan production (branch feature-konfigurasi).
 - Penambahan .env.example sebagai template variabel lingkungan.
-'@ | Set-Content -Encoding utf8 docs/CONFIGURATION.md
