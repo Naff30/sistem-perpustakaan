@@ -16,3 +16,15 @@
 
 ## Cara menjalankan
     npm test
+
+@'
+
+## Pengujian tambahan: konsistensi status setelah merge
+| ID | Skenario | Hasil diharapkan | Status |
+|---|---|---|---|
+| TC4 | Buku yang dipinjam tidak tersedia (aturan hasil merge) | isAvailable false setelah dipinjam | Lulus |
+| TC5 | Status dikembalikan dianggap tersedia dan dapat dipinjam lagi | Peminjaman berhasil, peminjam baru tercatat | Lulus |
+| TC6 | Buku yang belum dipinjam tidak dapat dikembalikan | Error dilempar | Lulus |
+
+Total setelah penambahan: pass 6, fail 0.
+'@ | Add-Content -Encoding utf8 docs/TESTING.md

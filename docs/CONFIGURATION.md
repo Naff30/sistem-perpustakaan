@@ -1,4 +1,4 @@
-@"
+@'
 # Dokumentasi Konfigurasi
 
 ## Perbedaan antar environment
@@ -12,10 +12,12 @@
 | seedData | - | true | - |
 
 ## Cara memilih environment
-Atur variabel APP_ENV (development, testing, atau production). Jika tidak diatur, default-nya development.
+Atur variabel APP_ENV dengan nilai development, testing, atau production. Jika tidak diatur, default-nya development.
 
-PowerShell:
-    `$env:APP_ENV="testing"; node config/index.js
+Contoh di PowerShell:
+
+    $env:APP_ENV = "testing"
+    node -e "console.log(require('./config'))"
 
 ## Keamanan
 - File .env tidak boleh di-commit karena sudah masuk .gitignore.
@@ -23,5 +25,6 @@ PowerShell:
 - Tidak ada password atau API key asli di repository.
 
 ## Riwayat perubahan konfigurasi
-- v1.0.0: pembuatan konfigurasi development, testing, dan production.
-"@ | Set-Content -Encoding utf8 docs/CONFIGURATION.md
+- Pembuatan konfigurasi development, testing, dan production (branch feature-konfigurasi).
+- Penambahan .env.example sebagai template variabel lingkungan.
+'@ | Set-Content -Encoding utf8 docs/CONFIGURATION.md
