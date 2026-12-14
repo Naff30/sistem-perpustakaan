@@ -5,30 +5,38 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sistem Perpustakaan</title>
   <style>
-    body { font-family: Arial, sans-serif; max-width: 800px; margin: 30px auto; padding: 0 15px; }
+    body { font-family: Arial, sans-serif; max-width: 900px; margin: 30px auto; padding: 0 15px; }
     h1 { color: #1f3a5f; }
-    form { display: flex; gap: 8px; margin-bottom: 20px; }
+    .baris { display: flex; gap: 8px; margin-bottom: 15px; }
     input { padding: 8px; flex: 1; }
-    button { padding: 8px 14px; cursor: pointer; }
+    button { padding: 6px 10px; cursor: pointer; }
     table { width: 100%; border-collapse: collapse; }
     th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
     th { background: #1f3a5f; color: #fff; }
+    #pesan { min-height: 24px; margin-bottom: 12px; font-weight: bold; }
+    .ok { color: #1a7f37; } .err { color: #c62828; }
   </style>
 </head>
 <body>
   <h1>Sistem Informasi Perpustakaan</h1>
 
   <h2>Tambah Buku</h2>
-  <form id="formBuku">
+  <form id="formBuku" class="baris">
     <input id="judul" placeholder="Judul buku" required>
     <input id="penulis" placeholder="Penulis" required>
     <button type="submit">Tambah</button>
   </form>
 
+  <h2>Peminjaman dan Pengembalian</h2>
+  <div class="baris">
+    <input id="peminjam" placeholder="Nama peminjam (isi sebelum menekan Pinjam)">
+  </div>
+  <div id="pesan"></div>
+
   <h2>Daftar Buku</h2>
   <table>
     <thead>
-      <tr><th>ID</th><th>Judul</th><th>Penulis</th><th>Status</th><th>Aksi</th></tr>
+      <tr><th>ID</th><th>Judul</th><th>Penulis</th><th>Status</th><th>Peminjam</th><th>Aksi</th></tr>
     </thead>
     <tbody id="daftarBuku"></tbody>
   </table>
@@ -37,15 +45,51 @@
     let books = [];
     let nextId = 1;
 
-    function render() {
-      const tbody = document.getElementById('daftarBuku');
-      tbody.innerHTML = '';
-      books.forEach(b => {
-        const tr = document.createElement('tr');
-        tr.innerHTML = `<td>${b.id}</td><td>${b.judul}</td><td>${b.penulis}</td><td>${b.status}</td>
-          <td><button onclick="hapus(${b.id})">Hapus</button></td>`;
-        tbody.appendChild(tr);
-      });
+    // Aturan ketersediaan hasil penyelesaian Merge Conflict (src/bookStatus.js)
+    function isAvailable(book) {
+      return ['tersedia', 'dikembalikan'].includes(book.status) && !book.dipinjamOleh;
+    }
+
+    // src/borrow.js
+    function borrowBook(book, peminjam) {
+      if (!isAvailable(book)) throw new Error('Buku sedang dipinjam');
+      book.status = 'dipinjam';
+      book.dipinjamOleh = peminjam;
+      book.riwayat.push({ aksi: 'pinjam', oleh: peminjam, tanggal: new Date().toISOString() });
+    }
+
+    // src/return.js
+    function returnBook(book) {
+      if (book.status !== 'dipinjam') throw new Error('Buku tidak sedang dipinjam');
+      book.riwayat.push({ aksi: 'kembali', oleh: book.dipinjamOleh, tanggal: new Date().toISOString() });
+      book.status = 'tersedia';
+      book.dipinjamOleh = null;
+    }
+
+    function pesan(teks, ok) {
+      const el = document.getElementById('pesan');
+      el.textContent = teks;
+      el.className = ok ? 'ok' : 'err';
+    }
+
+    function aksi(fn, id) {
+      const book = books.find(b => b.id === id);
+      try {
+        fn(book);
+        render();
+      } catch (e) {
+        pesan(e.message, false);
+      }
+    }
+
+    function pinjam(id) {
+      const nama = document.getElementById('peminjam').value.trim();
+      if (!nama) { pesan('Isi nama peminjam terlebih dahulu', false); return; }
+      aksi(b => { borrowBook(b, nama); pesan('Buku "' + b.judul + '" dipinjam oleh ' + nama, true); }, id);
+    }
+
+    function kembalikan(id) {
+      aksi(b => { returnBook(b); pesan('Buku "' + b.judul + '" sudah dikembalikan', true); }, id);
     }
 
     function hapus(id) {
@@ -53,10 +97,35 @@
       render();
     }
 
+    function tombol(label, fn, id) {
+      const btn = document.createElement('button');
+      btn.textContent = label;
+      btn.onclick = () => fn(id);
+      return btn;
+    }
+
+    function render() {
+      const tbody = document.getElementById('daftarBuku');
+      tbody.innerHTML = '';
+      books.forEach(b => {
+        const tr = document.createElement('tr');
+        [b.id, b.judul, b.penulis, b.status, b.dipinjamOleh || '-'].forEach(v => {
+          const td = document.createElement('td');
+          td.textContent = v;
+          tr.appendChild(td);
+        });
+        const td = document.createElement('td');
+        td.append(tombol('Pinjam', pinjam, b.id), ' ', tombol('Kembalikan', kembalikan, b.id), ' ', tombol('Hapus', hapus, b.id));
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+      });
+    }
+
     document.getElementById('formBuku').addEventListener('submit', e => {
       e.preventDefault();
-      books.push({ id: nextId++, judul: judul.value, penulis: penulis.value, status: 'tersedia', riwayat: [] });
+      books.push({ id: nextId++, judul: judul.value, penulis: penulis.value, status: 'tersedia', dipinjamOleh: null, riwayat: [] });
       e.target.reset();
+      pesan('', true);
       render();
     });
 
